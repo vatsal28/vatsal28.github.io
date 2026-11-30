@@ -5,21 +5,18 @@ date: 2026-11-30
 summary: "337 loose files in root, 77 duplicate groups, and 27 Untitled docs. Now it has 0 loose files, 9 clean folders, and an AGENTS.md at root."
 tags: [ai, agents, gdrive]
 status: published
-# MEDIA PLACEHOLDER (cover): run `python3 scripts/builds.py images gdrive-organizer frame_0500.png --cover`, then uncomment and check the alt text:
-# cover: img/frame-0500.webp
-# cover_alt: "Google Drive root after the cleanup: numbered category folders, the untouched shared and app folders, and AGENTS.md."
-# cover_caption: "337 loose files down to 0, without breaking a single shared folder."
-# MEDIA PLACEHOLDER (hero video): video files are not allowed in this repo. Upload gdrive-organizer-demo.mp4 (or the vertical cut) to YouTube/Instagram and uncomment:
-# video: https://www.youtube.com/watch?v=REPLACE_ME
+cover: img/cover.webp
+cover_alt: "Illustration: a messy pile of loose files flows along a stream into nine neat numbered folders, 01 to 08 and 99, with an AGENTS.md note pinned above them."
+cover_caption: "337 loose files down to 0, without breaking a single shared folder."
 ---
-
-<!-- MEDIA PLACEHOLDER: hero video. The repo cannot host video files. Upload gdrive-organizer-demo.mp4 (16:9) or gdrive-organizer-vertical-cyberpunk.mp4 (9:16) to YouTube or Instagram and set `video:` in the front matter (shows as "Watch the video" under the title). Caption: "337 loose files down to 0, without breaking a single shared folder." Delete this comment once done. -->
 
 My Google Drive had slowly turned into a junk drawer. Over 126 GB across 1,335 items, 337 loose files dumped straight in root, 15 `.DS_Store` files, 27 files called "Untitled document" or "Untitled spreadsheet", and dozens of duplicate copies of PDFs and resumes.
 
 I wanted an AI agent to clean the whole thing up, but I had two big worries: I didn't want it reading my private files (passports, tax returns, bank statements, password vaults), and I didn't want it breaking shared folders or app-synced folders like Colab and Google AI Studio.
 
 So I gave it a strict set of guardrails, had it audit everything read-only first, and then got it to leave an `AGENTS.md` file in my Drive root with all the new Folder IDs so any future agent knows where things belong.
+
+![Illustration of the four guardrails: shared and app folders locked, metadata-only dedupe, trash instead of delete, and a rollback log.](img/gdrive-guardrails.webp "The four guardrails the agent had to follow.")
 
 A lot of you asked how I did it, so here’s the prompt (and the exact steps). You can paste it straight into Antigravity, Claude Code, Codex, Cursor, or any agent you have connected to Google Drive.
 
@@ -82,10 +79,6 @@ After I approve and you finish organizing:
 
 My Drive root went from **337 loose files** and 31 mixed folders down to **0 loose files** and 20 tidy top-level folders (9 numbered categories, 6 untouched shared folders, and 5 untouched app-managed folders).
 
-<!-- MEDIA PLACEHOLDER: reorganized Drive root. Run `python3 scripts/builds.py images gdrive-organizer frame_0500.png` (from trailer_frames/), then replace this comment with:
-![Google Drive root after the cleanup: numbered category folders, the untouched shared and app folders, and AGENTS.md.](img/frame-0500.webp "My Drive root after the cleanup.")
-Check the real file name the images command prints. -->
-
 Here's the exact breakdown from the final verification audit:
 
 - **337 → 0** loose files left in root
@@ -97,7 +90,3 @@ Here's the exact breakdown from the final verification audit:
 - **6 / 6** shared folders verified with 100% identical collaborator permissions
 
 The unexpected favourite part is **`AGENTS.md` in the Drive root**. Because it lists every category and its exact Google Drive Folder ID (plus all the "do not touch" rules), any agent I connect later (Antigravity, Claude Code, Codex, or Cursor) knows where to file new docs in a single API call instead of dumping them back into root.
-
-<!-- MEDIA PLACEHOLDER: AGENTS.md Quick-Look sheet. Run `python3 scripts/builds.py images gdrive-organizer frame_0620.png` (from trailer_frames/), then replace this comment with:
-![The AGENTS.md file in the Drive root, open in Quick Look, listing the guardrails and each category folder.](img/frame-0620.webp "The AGENTS.md file any future agent reads first.")
-Check the real file name the images command prints, and that no real Folder IDs or private file names are visible in the image. -->

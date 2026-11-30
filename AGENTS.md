@@ -63,6 +63,16 @@ Code inside a numbered or bulleted list: indent it 8 spaces under the item. Fenc
 Images: `![Alt text that describes the image](img/name.webp "Optional caption")`. Alt text is required.
 Raw HTML is limited to `<figure>`, `<figcaption>`, `<video>`, `<kbd>`, `<details>`, `<summary>`. No scripts, iframes or embeds: link to YouTube/Instagram instead.
 
+## Generated visuals when no media is supplied
+
+Only when the owner supplied no photos, screenshots or video for a post, generate a cover plus 1-2 inline visuals in the house style below. Real media from the owner always replaces generated ones.
+
+- **Style:** flat vector illustration in the VatsalOS sticker look (match `assets/icons/w/`): thick `--ink` (#101827) outlines, flat fills, no gradients, hard offset shadows, rounded corners. Palette from the `:root` tokens: navy `#183b6b`, chrome blue `#1e40af`, cream `#f8fafc`/`#fde9c8`, amber `#f59e0b`, orange `#ea7a2f`, terminal green `#baf7d0` on `#07111f`. Text, if any, is short, in a bold sans or monospace face, and spelled exactly.
+- **Content:** a diagram or illustration of the idea (before/after, flow, guardrails), not a picture of the result pretending to be real.
+- **Sizes:** cover 16:9, so the 1200x630 centre crop in `og.jpg` keeps everything (if the model returns 3:2, pad the sides with the background colour). Inline 16:9 or wider. Always add them with `builds.py images` (`--cover` for the cover).
+- **Never:** faces or people, real logos or brand marks, fake screenshots of real apps that look like the owner's actual data, real IDs, file names, emails or any personal data.
+- Open every output at full size: fix or regenerate misspellings, stray text and anything above. Alt text describes it as an illustration.
+
 ## Never publish
 
 Secrets or tokens; private paths, hostnames, IPs or ports; anything that locates a home (address, building or street name, window views, the outside of a building, parcels, router stickers); other people's faces, names or messages without their OK; employer-internal material of any kind; financial or health data. `check` catches some of this automatically. It cannot see inside images: open every image at full size before pushing.

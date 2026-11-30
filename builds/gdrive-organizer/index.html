@@ -13,15 +13,15 @@
   <meta property="og:site_name" content="Vatsal Mishra">
   <meta property="og:title" content="I let an AI agent clean up my 126 GB Google Drive (without reading my private files) | Vatsal Mishra">
   <meta property="og:description" content="337 loose files in root, 77 duplicate groups, and 27 Untitled docs. Now it has 0 loose files, 9 clean folders, and an AGENTS.md at root.">
-  <meta property="og:image" content="https://vatsalmishra.org/assets/social/vatsal-mishra-card-20261024.jpg">
-  <meta property="og:image:alt" content="VatsalOS card for Vatsal Mishra">
+  <meta property="og:image" content="https://vatsalmishra.org/builds/gdrive-organizer/img/og.jpg">
+  <meta property="og:image:alt" content="Illustration: a messy pile of loose files flows along a stream into nine neat numbered folders, 01 to 08 and 99, with an AGENTS.md note pinned above them.">
   <meta property="article:published_time" content="2026-11-30">
   <meta property="article:modified_time" content="2026-11-30">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@watt_cell">
   <meta name="twitter:title" content="I let an AI agent clean up my 126 GB Google Drive (without reading my private files) | Vatsal Mishra">
   <meta name="twitter:description" content="337 loose files in root, 77 duplicate groups, and 27 Untitled docs. Now it has 0 loose files, 9 clean folders, and an AGENTS.md at root.">
-  <meta name="twitter:image" content="https://vatsalmishra.org/assets/social/vatsal-mishra-card-20261024.jpg">
+  <meta name="twitter:image" content="https://vatsalmishra.org/builds/gdrive-organizer/img/og.jpg">
   <link rel="alternate" type="application/atom+xml" title="Builds | Vatsal Mishra" href="/builds/feed.xml">
   <link rel="icon" type="image/png" href="/assets/icons/favicon.png?v=cobalt-2-20260719">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -44,7 +44,7 @@
   "datePublished": "2026-11-30",
   "description": "337 loose files in root, 77 duplicate groups, and 27 Untitled docs. Now it has 0 loose files, 9 clean folders, and an AGENTS.md at root.",
   "headline": "I let an AI agent clean up my 126 GB Google Drive (without reading my private files)",
-  "image": "https://vatsalmishra.org/assets/social/vatsal-mishra-card-20261024.jpg",
+  "image": "https://vatsalmishra.org/builds/gdrive-organizer/img/og.jpg",
   "keywords": [
     "ai",
     "agents",
@@ -90,17 +90,16 @@
           <div class="post-meta"><span>By Vatsal</span> <time datetime="2026-11-30">30 Nov 2026</time> <span>6 min read</span></div>
           <div class="post-actions"><ul class="tags" aria-label="Tags"><li class="tag">ai</li><li class="tag">agents</li><li class="tag">gdrive</li></ul><a class="btn btn-soft prompt-jump" href="#give-this-to-your-agent"><img src="/assets/icons/w/cloidberg-agent.webp" alt="" width="22" height="22">Get the prompt</a></div>
         </header>
-        
+        <figure class="cover"><img src="/builds/gdrive-organizer/img/cover.webp" alt="Illustration: a messy pile of loose files flows along a stream into nine neat numbered folders, 01 to 08 and 99, with an AGENTS.md note pinned above them." width="1508" height="848" fetchpriority="high" decoding="async"><figcaption>337 loose files down to 0, without breaking a single shared folder.</figcaption></figure>
         <div class="post-layout has-toc">
           <nav class="toc-side" aria-label="On this page"><p class="toc-title">On this page</p><ol class="toc-list"><li><a href="#give-this-to-your-agent">Give this to your agent</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#steps">Steps</a></li><li><a href="#result">Result</a></li></ol></nav>
           <div class="prose">
 <details class="toc-mobile"><summary><span>On this page</span><span class="toc-count">4 sections</span></summary><nav aria-label="On this page (collapsed)"><ol class="toc-list"><li><a href="#give-this-to-your-agent">Give this to your agent</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#steps">Steps</a></li><li><a href="#result">Result</a></li></ol></nav></details>
 <div class="part part-intro">
-<!-- MEDIA PLACEHOLDER: hero video. The repo cannot host video files. Upload gdrive-organizer-demo.mp4 (16:9) or gdrive-organizer-vertical-cyberpunk.mp4 (9:16) to YouTube or Instagram and set `video:` in the front matter (shows as "Watch the video" under the title). Caption: "337 loose files down to 0, without breaking a single shared folder." Delete this comment once done. -->
-
 <p>My Google Drive had slowly turned into a junk drawer. Over 126 GB across 1,335 items, 337 loose files dumped straight in root, 15 <code>.DS_Store</code> files, 27 files called &ldquo;Untitled document&rdquo; or &ldquo;Untitled spreadsheet&rdquo;, and dozens of duplicate copies of PDFs and resumes.</p>
 <p>I wanted an AI agent to clean the whole thing up, but I had two big worries: I didn&rsquo;t want it reading my private files (passports, tax returns, bank statements, password vaults), and I didn&rsquo;t want it breaking shared folders or app-synced folders like Colab and Google AI Studio.</p>
 <p>So I gave it a strict set of guardrails, had it audit everything read-only first, and then got it to leave an <code>AGENTS.md</code> file in my Drive root with all the new Folder IDs so any future agent knows where things belong.</p>
+<figure><img alt="Illustration of the four guardrails: shared and app folders locked, metadata-only dedupe, trash instead of delete, and a rollback log." decoding="async" height="672" loading="lazy" src="img/gdrive-guardrails.webp" width="1584"><figcaption>The four guardrails the agent had to follow.</figcaption></figure>
 <p>A lot of you asked how I did it, so here’s the prompt (and the exact steps). You can paste it straight into Antigravity, Claude Code, Codex, Cursor, or any agent you have connected to Google Drive.</p>
 </div>
 <section class="part part-agent" aria-labelledby="give-this-to-your-agent">
@@ -166,10 +165,6 @@ After I approve and you finish organizing:
 <section class="part part-result" aria-labelledby="result">
 <h2 id="result">Result</h2>
 <p>My Drive root went from <strong>337 loose files</strong> and 31 mixed folders down to <strong>0 loose files</strong> and 20 tidy top-level folders (9 numbered categories, 6 untouched shared folders, and 5 untouched app-managed folders).</p>
-<!-- MEDIA PLACEHOLDER: reorganized Drive root. Run `python3 scripts/builds.py images gdrive-organizer frame_0500.png` (from trailer_frames/), then replace this comment with:
-![Google Drive root after the cleanup: numbered category folders, the untouched shared and app folders, and AGENTS.md.](img/frame-0500.webp "My Drive root after the cleanup.")
-Check the real file name the images command prints. -->
-
 <p>Here&rsquo;s the exact breakdown from the final verification audit:</p>
 <ul>
 <li><strong>337 → 0</strong> loose files left in root</li>
@@ -181,9 +176,6 @@ Check the real file name the images command prints. -->
 <li><strong>6 / 6</strong> shared folders verified with 100% identical collaborator permissions</li>
 </ul>
 <p>The unexpected favourite part is <strong><code>AGENTS.md</code> in the Drive root</strong>. Because it lists every category and its exact Google Drive Folder ID (plus all the &ldquo;do not touch&rdquo; rules), any agent I connect later (Antigravity, Claude Code, Codex, or Cursor) knows where to file new docs in a single API call instead of dumping them back into root.</p>
-<!-- MEDIA PLACEHOLDER: AGENTS.md Quick-Look sheet. Run `python3 scripts/builds.py images gdrive-organizer frame_0620.png` (from trailer_frames/), then replace this comment with:
-![The AGENTS.md file in the Drive root, open in Quick Look, listing the guardrails and each category folder.](img/frame-0620.webp "The AGENTS.md file any future agent reads first.")
-Check the real file name the images command prints, and that no real Folder IDs or private file names are visible in the image. -->
 </section>
           </div>
         </div>
