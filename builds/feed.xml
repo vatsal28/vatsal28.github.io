@@ -6,8 +6,19 @@
   <link href="https://vatsalmishra.org/builds/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://vatsalmishra.org/builds/" rel="alternate" type="text/html"/>
   <id>https://vatsalmishra.org/builds/</id>
-  <updated>2026-11-19T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Vatsal Mishra</name><uri>https://vatsalmishra.org/</uri></author>
+  <entry>
+    <title>I let an AI agent clean up my 126 GB Google Drive (without reading my private files)</title>
+    <link href="https://vatsalmishra.org/builds/gdrive-organizer/"/>
+    <id>https://vatsalmishra.org/builds/gdrive-organizer/</id>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>337 loose files in root, 77 duplicate groups, and 27 Untitled docs. Now it has 0 loose files, 9 clean folders, and an AGENTS.md at root.</summary>
+    <category term="ai"/>
+    <category term="agents"/>
+    <category term="gdrive"/>
+  </entry>
   <entry>
     <title>I turned 13 photos of my flat into a 3D planner with AI</title>
     <link href="https://vatsalmishra.org/builds/3d-apartment/"/>
