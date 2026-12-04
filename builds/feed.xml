@@ -6,8 +6,19 @@
   <link href="https://vatsalmishra.org/builds/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://vatsalmishra.org/builds/" rel="alternate" type="text/html"/>
   <id>https://vatsalmishra.org/builds/</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <author><name>Vatsal Mishra</name><uri>https://vatsalmishra.org/</uri></author>
+  <entry>
+    <title>I jailbroke my Kindle in 5 minutes with an AI agent (and installed KOReader)</title>
+    <link href="https://vatsalmishra.org/builds/kindle-jailbreak/"/>
+    <id>https://vatsalmishra.org/builds/kindle-jailbreak/</id>
+    <published>2026-12-04T00:00:00Z</published>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>One USB cable, one prompt, and a skill I built that checks your Kindle before touching it. The agent part took under 5 minutes.</summary>
+    <category term="ai"/>
+    <category term="agents"/>
+    <category term="kindle"/>
+  </entry>
   <entry>
     <title>I let an AI agent clean up my 126 GB Google Drive (without reading my private files)</title>
     <link href="https://vatsalmishra.org/builds/gdrive-organizer/"/>
