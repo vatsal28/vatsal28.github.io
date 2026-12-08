@@ -4,7 +4,7 @@ slug: sweepie
 date: 2026-12-08
 summary: "Sweepie is an open-source Mac & Windows app where a pixel-art companion sorts your desktop, auto-files new downloads, and lets you undo in 1 click."
 tags: [ai, agents, macos, desktop]
-status: draft
+status: published
 cover: img/cover.webp
 cover_alt: "Illustration: a messy cluster of loose desktop files flows along a mint-green stream with a wooden broom and glowing wand into six neat folders labeled Docs, Images, Media, Apps, Zips, and Review under a pinned ~/Desktop note."
 cover_caption: "Loose files, screenshots, and installers sorted into clean folders, with For Review catching anything unsure."

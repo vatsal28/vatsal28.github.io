@@ -6,8 +6,20 @@
   <link href="https://vatsalmishra.org/builds/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://vatsalmishra.org/builds/" rel="alternate" type="text/html"/>
   <id>https://vatsalmishra.org/builds/</id>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>Vatsal Mishra</name><uri>https://vatsalmishra.org/</uri></author>
+  <entry>
+    <title>I built a pixel-art desktop cleaner for Mac &amp; Windows (and put Harry Potter on a broom)</title>
+    <link href="https://vatsalmishra.org/builds/sweepie/"/>
+    <id>https://vatsalmishra.org/builds/sweepie/</id>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Sweepie is an open-source Mac &amp; Windows app where a pixel-art companion sorts your desktop, auto-files new downloads, and lets you undo in 1 click.</summary>
+    <category term="ai"/>
+    <category term="agents"/>
+    <category term="macos"/>
+    <category term="desktop"/>
+  </entry>
   <entry>
     <title>I jailbroke my Kindle in 5 minutes with an AI agent (and installed KOReader)</title>
     <link href="https://vatsalmishra.org/builds/kindle-jailbreak/"/>
