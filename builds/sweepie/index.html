@@ -88,7 +88,7 @@
         <header class="post-head">
           <h1>I built a pixel-art desktop cleaner for Mac &amp; Windows (and put Harry Potter on a broom)</h1>
           <p class="post-dek">Sweepie is an open-source Mac &amp; Windows app where a pixel-art companion sorts your desktop, auto-files new downloads, and lets you undo in 1 click.</p>
-          <div class="post-meta"><span>By Vatsal</span> <time datetime="2026-12-08">8 Dec 2026</time> <span>6 min read</span></div>
+          <div class="post-meta"><span>By Vatsal</span> <time datetime="2026-12-08">8 Dec 2026</time> <span>7 min read</span></div>
           <div class="post-actions"><ul class="tags" aria-label="Tags"><li class="tag">ai</li><li class="tag">agents</li><li class="tag">macos</li><li class="tag">desktop</li></ul><a class="btn btn-soft prompt-jump" href="#give-this-to-your-agent"><img src="/assets/icons/w/cloidberg-agent.webp" alt="" width="22" height="22">Get the 2 prompts</a></div>
         </header>
         <figure class="cover"><img src="/builds/sweepie/img/cover.webp" alt="Illustration: a messy cluster of loose desktop files flows along a mint-green stream with a wooden broom and glowing wand into six neat folders labeled Docs, Images, Media, Apps, Zips, and Review under a pinned ~/Desktop note." width="1600" height="900" fetchpriority="high" decoding="async"><figcaption>Loose files, screenshots, and installers sorted into clean folders, with For Review catching anything unsure.</figcaption></figure>
@@ -97,92 +97,106 @@
           <div class="prose">
 <details class="toc-mobile"><summary><span>On this page</span><span class="toc-count">5 sections</span></summary><nav aria-label="On this page (collapsed)"><ol class="toc-list"><li><a href="#give-this-to-your-agent">Give this to your agent</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#steps">Steps</a></li><li><a href="#what-didnt-work">What didn’t work</a></li><li><a href="#result">Result</a></li></ol></nav></details>
 <div class="part part-intro">
-<p>My desktop always ends up the same way: a wall of screenshots, raw video clips, random PDFs, and half a dozen <code>.dmg</code> installers piled up from the last two weeks. I didn&rsquo;t want a silent cron job hiding my files behind my back. I wanted something I could actually see working — and undo in one click if it moved something I still needed.</p>
-<p>So I built <a href="https://github.com/vatsal28/sweepie"><strong>Sweepie</strong></a>, an open-source animated desktop organizer for <strong>macOS and Windows</strong>. You pick a 32-bit pixel-art companion — <strong>Harry Potter</strong> (riding a Nimbus 2000 and shooting wand sparks to line up your icons), <strong>Mochi</strong>, <strong>Neko</strong>, <strong>Dexter</strong>, <strong>Elliot</strong>, <strong>Byte</strong>, or <strong>Clippy</strong> — and watch them move right across your screen to visit messy files, sweep them into tidy folders, auto-sort new downloads as they land, and put anything unsure into a <strong><code>For Review</code></strong> folder.</p>
+<p>My desktop always ends up the same way: a wall of screenshots, raw video clips, random PDFs, and half a dozen installers piled up from the last two weeks. I didn&rsquo;t want a silent background script hiding my files behind my back. I wanted something I could actually watch working — and undo in one click if it moved something I still needed.</p>
+<p>So I built <a href="https://github.com/vatsal28/sweepie"><strong>Sweepie</strong></a>, a free, open-source animated desktop cleaner for <strong>Mac and Windows</strong>. You pick a 32-bit pixel-art companion — <strong>Harry Potter</strong> (riding a Nimbus 2000 and shooting wand sparks to line up your icons), <strong>Mochi</strong>, <strong>Neko</strong>, <strong>Dexter</strong>, <strong>Elliot</strong>, <strong>Byte</strong>, or <strong>Clippy</strong> — and watch them move across your screen to visit messy files, sweep them into tidy folders, auto-sort new downloads as they arrive, and put anything unsure into a <strong><code>For Review</code></strong> folder.</p>
 <figure><img alt="Illustration of Sweepie's four desktop safety guardrails: practice mode first, rules plus For Review, auto-sort downloads, and trash with 1-click undo." decoding="async" height="672" loading="lazy" src="img/sweepie-flow.webp" width="1584"><figcaption>Practice mode first, custom rules, live download auto-sort, and full 1-click undo.</figcaption></figure>
-<p>A few people asked how to run it (or add their own custom character), so I put the whole app on GitHub at <a href="https://github.com/vatsal28/sweepie">github.com/vatsal28/sweepie</a> along with the exact prompt below. Paste it into Antigravity, Claude Code, Codex, or Cursor and your agent will clone, build, and launch it for you.</p>
+<p>You don&rsquo;t have to write code or open a terminal to install it. The whole app is on GitHub at <a href="https://github.com/vatsal28/sweepie">github.com/vatsal28/sweepie</a>, and you can copy-paste the prompt below into an AI agent on your computer to have it set everything up for you in a few minutes.</p>
 </div>
 <section class="part part-agent" aria-labelledby="give-this-to-your-agent">
 <h2 id="give-this-to-your-agent">Give this to your agent</h2>
 <p class="agent-hint">Copy a prompt and paste it into Claude, ChatGPT, Codex or any coding agent. Swap the highlighted [BRACKETS] for your own details first.</p>
-<p>Copy the prompt below and paste it into your coding agent. Swap the <code>[BRACKETS]</code> for your own preferences, or leave the defaults as-is.</p>
+<p><strong>Note:</strong> Paste this into an AI app that can run actions on your computer (<strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Cursor</strong>). Regular ChatGPT or Claude in a browser tab can&rsquo;t install apps on your laptop.</p>
+<p>Send it as-is — no brackets to edit. It tells the agent to install any missing tools (after asking your OK), build a normal clickable app, and open it in safe Practice mode first.</p>
 <div class="prompt">
-<div class="prompt-bar"><span class="prompt-label" id="prompt-1-label">Install and build Sweepie on your Mac or Windows PC</span><button class="copy" type="button" data-copy="prompt-1" aria-describedby="prompt-1-label"><svg class="ico ico-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="ico ico-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span class="copy-label">Copy</span></button></div>
-<pre class="prompt-text" id="prompt-1" tabindex="0"><code>Set up and build Sweepie from https://github.com/vatsal28/sweepie on this machine.
+<div class="prompt-bar"><span class="prompt-label" id="prompt-1-label">Install Sweepie on my Mac or Windows PC</span><button class="copy" type="button" data-copy="prompt-1" aria-describedby="prompt-1-label"><svg class="ico ico-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="ico ico-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span class="copy-label">Copy</span></button></div>
+<pre class="prompt-text" id="prompt-1" tabindex="0"><code>Please install and set up Sweepie (https://github.com/vatsal28/sweepie) on my computer so I can open it like a normal app.
 
-1. Check that Node.js 20+ and Git are installed. If either is missing, tell me before installing anything.
-2. Clone https://github.com/vatsal28/sweepie into <mark class="slot">[FOLDER PATH, e.g. ~/Projects/sweepie]</mark> and run `npm install`.
-3. Run `npm run typecheck` and `npm test` to verify everything builds and passes locally.
-4. Package a standalone app for my OS:
-   - On macOS: run `npm run package:mac:dir`, then run `codesign --force --deep --sign - release/mac-arm64/Sweepie.app` (or `release/mac/Sweepie.app` on Intel) so macOS launches the local build cleanly.
-   - On Windows: run `npm run package:win` and show me the installer/portable build in `release/`.
-5. Launch Sweepie in Practice mode first (do NOT touch my real Desktop yet).
-6. Once I verify it opens cleanly, walk me through:
-   - Picking my companion and size (<mark class="slot">[Small / Medium / Large]</mark>)
-   - Adding any custom sorting rules I want, such as [OPTIONAL CUSTOM RULES, e.g. ".fig and .sketch -&gt; Design" or ".csv -&gt; Spreadsheets"]
-   - Switching from Practice mode to my real Desktop and granting Finder Automation permission on macOS if prompted.</code></pre>
+I'm non-technical, so please handle all terminal commands for me and explain any system pop-ups in plain English before they appear.
+
+Steps to follow:
+1. Detect my operating system (Mac Apple Silicon, Mac Intel, or Windows).
+2. Check if Git and Node.js 20+ are installed. If either is missing, ask for my permission in plain English and install them automatically (using Homebrew or the official installer on Mac, or winget on Windows). Tell me clearly if a step needs my computer password.
+3. Clone https://github.com/vatsal28/sweepie into a `Sweepie` folder inside my home directory, run `npm install`, and run `npm run typecheck` and `npm test` to confirm everything works.
+4. Build a clickable standalone app:
+   - On Mac: run `npm run package:mac:dir`, run `codesign --force --deep --sign -` on the built `Sweepie.app` inside `release/` so macOS opens it cleanly, and copy `Sweepie.app` into `/Applications` so I can launch it from Spotlight or Launchpad.
+   - On Windows: run `npm run package:win` and show me the built app/installer in `release/` (or offer to run it / add a shortcut for me).
+5. Launch Sweepie in Practice mode first — do NOT touch my real Desktop yet.
+6. Explain in plain English how to:
+   - Try Scan, Sweep, and Undo safely in Practice mode first
+   - Pick my companion and size (Small, Medium, or Large)
+   - Switch to my real Desktop in Settings, and click "Allow" if macOS asks whether Sweepie can access Desktop or Finder
+7. Ask me if I want any custom sorting rules (for example, sending receipts, design files, or study notes into their own folder).</code></pre>
 </div>
-<p>Want a companion that isn&rsquo;t in the built-in roster? Sweepie loads custom PNG sprite-sheet packs straight from <code>.sweepie/characters/</code> (in your home folder) without touching the app&rsquo;s source code.</p>
+<p>Want a companion that isn&rsquo;t in the built-in roster? Sweepie loads custom pixel-art packs straight from <code>.sweepie/characters/</code> (in your home folder) without touching the app&rsquo;s code.</p>
 <div class="prompt">
-<div class="prompt-bar"><span class="prompt-label" id="prompt-2-label">Add your own custom pixel-art companion to Sweepie</span><button class="copy" type="button" data-copy="prompt-2" aria-describedby="prompt-2-label"><svg class="ico ico-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="ico ico-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span class="copy-label">Copy</span></button></div>
-<pre class="prompt-text" id="prompt-2" tabindex="0"><code>Create a custom Sweepie character pack for <mark class="slot">[YOUR CHARACTER, e.g. a pixel-art corgi with a tiny broom]</mark> and install it into `.sweepie/characters/<mark class="slot">[CHARACTER-ID]</mark>/` inside my home folder.
+<div class="prompt-bar"><span class="prompt-label" id="prompt-2-label">Create your own custom pixel-art companion</span><button class="copy" type="button" data-copy="prompt-2" aria-describedby="prompt-2-label"><svg class="ico ico-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><svg class="ico ico-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span class="copy-label">Copy</span></button></div>
+<pre class="prompt-text" id="prompt-2" tabindex="0"><code>Create a custom Sweepie character pack for <mark class="slot">[YOUR CHARACTER, e.g. a pixel-art corgi holding a tiny broom]</mark> and install it into `.sweepie/characters/` inside my home folder.
 
-1. Generate a clean 4x4 pixel-art sprite sheet on a solid #00FF00 green background:
+1. Pick a clean lowercase folder ID for the character and generate a 4x4 pixel-art sprite sheet on a solid #00FF00 green background:
    - Row 1: idle (4 frames)
    - Row 2: walk (4 frames)
    - Row 3: sweep (4 frames)
    - Row 4: celebrate (2 frames) and sleep (2 frames)
-2. Run Sweepie's built-in slicer from the repo root:
-   `node tools/slice-spritesheet.mjs &lt;path-to-sheet.png&gt; "$HOME/.sweepie/characters/<mark class="slot">[CHARACTER-ID]</mark>" --size 96`
-3. Write a `manifest.json` in that folder with a name, accent color, and fun speech lines for idle, walk, inspect, sweep, celebrate, and sleep.
-4. Inspect the sliced PNG strips to confirm clean transparency and foot alignment, then tell me to click "Reload Custom Packs" in Sweepie -&gt; Characters.</code></pre>
+2. Run Sweepie's built-in slicer from the Sweepie repo folder:
+   `node tools/slice-spritesheet.mjs &lt;path-to-sheet.png&gt; "$HOME/.sweepie/characters/&lt;character-id&gt;" --size 96`
+3. Create a `manifest.json` in that folder with the character's name, accent color, and fun speech lines for idle, walk, inspect, sweep, celebrate, and sleep.
+4. Inspect the sliced PNG strips to make sure transparency and alignment look clean, then tell me to click "Reload Custom Packs" inside Sweepie -&gt; Characters.</code></pre>
 </div>
 </section>
 <section class="part part-needs" aria-labelledby="what-you-need">
 <h2 id="what-you-need">What you need</h2>
 <ul>
-<li>A <strong>Mac</strong> (Apple Silicon or Intel) or <strong>Windows 10/11</strong> PC.</li>
-<li><strong>Node.js 20+</strong> and <strong>Git</strong>.</li>
-<li>An AI coding agent (Antigravity, Claude Code, Codex, or Cursor) — or 2 minutes to run the setup commands directly in your terminal.</li>
-<li>On macOS: about 30 seconds to approve Desktop access and Finder Automation when you switch from Practice mode to your real Desktop (needed so your companion knows each icon&rsquo;s screen coordinates and can line them up).</li>
+<li>A <strong>Mac</strong> (Apple Silicon or Intel) or <strong>Windows 10/11</strong> computer.</li>
+<li>An AI agent that can run on your computer (<strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Cursor</strong> — not a browser-only chat).</li>
+<li>About 5 minutes (and your computer password once if your machine doesn&rsquo;t have Node.js or Git installed yet).</li>
 </ul>
 </section>
 <section class="part part-steps" aria-labelledby="steps">
 <h2 id="steps">Steps</h2>
-<p>If you&rsquo;d rather run it yourself without an agent, clone and start it in dev mode first:</p>
+<ol>
+<li><strong>Open your AI agent and paste the first prompt above.</strong> Let it download Sweepie, install any missing prerequisites, and put the finished app in your Applications folder (Mac) or <code>release/</code> folder (Windows).</li>
+<li><strong>Test it in Practice mode first.</strong> Sweepie launches on a pretend desktop on first run so you can click <strong>Scan</strong>, <strong>Sweep</strong>, <strong>Arrange Icons</strong>, and <strong>Undo</strong> with zero risk to your real files.</li>
+<li><strong>Pick your companion and size.</strong> Open <strong>Characters</strong> to choose between Harry Potter, Mochi, Neko, Dexter, Elliot, Byte, or Clippy, and set <strong>Small</strong>, <strong>Medium</strong>, or <strong>Large</strong> in <strong>Settings</strong>.</li>
+<li><strong>Add any personal sorting rules.</strong> Out of the box, Sweepie sorts into <code>Screenshots</code>, <code>Images</code>, <code>Documents</code>, <code>Installers</code>, <code>Archives</code>, <code>Media</code>, and <code>Code &amp; Data</code>, leaves apps, shortcuts, and existing folders untouched, and routes unknown file types into <strong><code>For Review</code></strong>. You can add your own rules anytime in <strong>Settings -&gt; Sorting Rules</strong>.</li>
+<li><strong>Switch to your real Desktop.</strong> Flip the toggle in <strong>Settings</strong> from <strong>Practice</strong> to <strong>Desktop</strong>. On Mac, click <strong>Allow</strong> if macOS asks whether Sweepie can access Desktop or control Finder — that&rsquo;s what lets your companion fly directly to each icon and line them up neatly.</li>
+<li><strong>Scan, review, and Sweep.</strong> Sweepie shows every planned folder move, exact duplicate, and gentle Trash suggestion before changing anything. Leave any Trash suggestion unchecked to keep it — Sweepie will still file it into its matching folder instead of leaving it loose.</li>
+<li><strong>Enjoy live download auto-sort.</strong> Keep <strong>Auto-Sort New Downloads</strong> switched on in Settings. Whenever you save a new image, PDF, or installer to your Desktop, Sweepie waits for the download to finish and sends your companion over to file it automatically.</li>
+</ol>
+<details>
+<summary>Developer or prefer installing manually in Terminal? (Needs Node.js 20+ and Git)</summary>
+
+
 <pre tabindex="0"><code class="language-bash">git clone https://github.com/vatsal28/sweepie.git
 cd sweepie
 npm install
 npm run dev
+
+# Optional: build a standalone app
+# Mac:     npm run package:mac:dir &amp;&amp; codesign --force --deep --sign - release/mac-arm64/Sweepie.app
+# Windows: npm run package:win
 </code></pre>
-<ol>
-<li><strong>Start in Practice mode.</strong> Sweepie opens on a fake sandbox desktop by default so you can click <strong>Scan</strong>, <strong>Sweep</strong>, <strong>Arrange Icons</strong>, and <strong>Undo</strong> with zero risk to your real files.</li>
-<li><strong>Pick your companion and size.</strong> Open the <strong>Characters</strong> tab to choose between Harry Potter, Mochi, Neko, Dexter, Elliot, Byte, or Clippy, and pick <strong>Small</strong>, <strong>Medium</strong>, or <strong>Large</strong> in <strong>Settings</strong> depending on your monitor size.</li>
-<li><strong>Review your sorting rules.</strong> Sweepie sorts into <code>Screenshots</code>, <code>Images</code>, <code>Documents</code>, <code>Installers</code>, <code>Archives</code>, <code>Media</code>, and <code>Code &amp; Data</code> out of the box, leaves <code>.app</code> bundles, shortcuts, and existing folders alone, and routes unknown file types into <strong><code>For Review</code></strong>. Add your own extension rules right inside <strong>Settings -&gt; Sorting Rules</strong>.</li>
-<li><strong>Switch to your real Desktop.</strong> Flip the mode toggle in Settings from <strong>Practice</strong> to <strong>Desktop</strong>. On macOS, approve the Finder prompt if you want real icon tracking and column alignment.</li>
-<li><strong>Run a Scan, review, and Sweep.</strong> Sweepie shows every planned folder move, exact SHA-256 duplicate, and gentle Trash suggestion before touching anything. Uncheck any Trash suggestion you want to keep — Sweepie automatically files it into its matching category folder instead of leaving it loose.</li>
-<li><strong>Try live download auto-sort.</strong> Leave <strong>Auto-Sort New Downloads</strong> on in Settings. Next time you save an image, PDF, or installer to your Desktop, Sweepie waits for browser temp files (<code>.crdownload</code>, <code>.download</code>, <code>.part</code>) to finish writing, then sends your companion over to sweep it into the right folder.</li>
-<li><strong>Package a real app (optional).</strong> Run <code>npm run package:mac:dir</code> (followed by <code>codesign --force --deep --sign - release/mac-arm64/Sweepie.app</code> on Apple Silicon) or <code>npm run package:win</code> so you can keep Sweepie in your Applications folder or menu bar.</li>
-</ol>
+
+
+</details>
 </section>
 <section class="part part-gotchas" aria-labelledby="what-didnt-work">
 <h2 id="what-didnt-work">What didn&rsquo;t work</h2>
 <ul>
-<li><strong>Finder JXA icon coordinates aren&rsquo;t an array.</strong> On macOS, calling <code>item.desktopPosition()</code> through JXA returns an <code>{x, y}</code> object instead of a <code>[x, y]</code> tuple. Reading indices <code>[0]</code> and <code>[1]</code> quietly returned <code>undefined</code>, so icons refused to line up on the first Mac port until we normalized both shapes.</li>
-<li><strong>Unchecked Trash suggestions stayed stranded on the Desktop.</strong> Large videos and older installers show up in Trash Suggestions so you never delete them blindly. Originally, leaving them unchecked meant the planner skipped them completely and left dozens of files outside folders. Updating the planner so unchecked suggestions fall through to their category rule (or <code>For Review</code>) fixed the loose stragglers.</li>
-<li><strong>Apple Silicon rejected the local <code>.app</code> build until ad-hoc signed.</strong> Building an unsigned Electron bundle locally leaves a broken signature that macOS refuses to launch cleanly. Adding a single <code>codesign --force --deep --sign -</code> pass right after <code>npm run package:mac:dir</code> solved it without needing a paid Apple Developer cert.</li>
+<li><strong>Mac Finder icon coordinates aren&rsquo;t an array.</strong> On macOS, asking Finder for <code>item.desktopPosition()</code> via JXA returns an <code>{x, y}</code> object instead of a <code>[x, y]</code> list. Reading indices <code>[0]</code> and <code>[1]</code> quietly returned <code>undefined</code>, so icons refused to line up on the first Mac build until we normalized both shapes.</li>
+<li><strong>Unchecked Trash suggestions stayed stranded on the Desktop.</strong> Large videos and older installers show up in Trash Suggestions so you never delete them blindly. Originally, leaving them unchecked meant the planner skipped them completely and left dozens of files outside folders. Updating the planner so unchecked items automatically fall through to their category rule (or <code>For Review</code>) cleaned up every last straggler.</li>
+<li><strong>Apple Silicon rejected the local <code>.app</code> build until ad-hoc signed.</strong> Building an unsigned Electron app locally leaves an invalid signature that macOS refuses to open cleanly. Adding a single <code>codesign --force --deep --sign -</code> pass right after packaging solved it without needing a paid Apple Developer certificate.</li>
 </ul>
 </section>
 <section class="part part-result" aria-labelledby="result">
 <h2 id="result">Result</h2>
-<p>The app is open source (MIT) at <a href="https://github.com/vatsal28/sweepie">github.com/vatsal28/sweepie</a> and runs on both macOS and Windows.</p>
+<p>The app is open source (MIT) at <a href="https://github.com/vatsal28/sweepie">github.com/vatsal28/sweepie</a> and runs on both Mac and Windows.</p>
 <p>Here&rsquo;s what you get out of the box:</p>
 <ul>
 <li><strong>7 built-in 32-bit pixel-art companions</strong> (Harry Potter with Nimbus 2000 sweep &amp; wand spark levitation, plus Mochi, Neko, Dexter, Elliot, Byte, and Clippy) and a drop-in custom pack loader in <code>.sweepie/characters/</code> (in your home folder).</li>
 <li><strong>3 companion sizes</strong> (Small, Medium, Large) plus a quiet mode when you want them parked while you focus.</li>
-<li><strong>Zero-straggler sorting</strong> with editable extension rules, a <strong><code>For Review</code></strong> catch-all folder, and two-stage byte-size + SHA-256 duplicate detection.</li>
+<li><strong>Zero-straggler sorting</strong> with editable extension rules, a <strong><code>For Review</code></strong> catch-all folder, and exact content-based duplicate detection.</li>
 <li><strong>Download-safe live auto-sort</strong> that watches for new files on your Desktop and waits until browser downloads finish before animating them into place.</li>
-<li><strong>Full 1-click Undo</strong> that never permanently deletes files — trashed items go to macOS Trash or Windows Recycle Bin with tracked recovery paths, moved files return home, empty created folders are cleaned up, and Desktop icons snap back to their original <code>(x, y)</code> spots.</li>
+<li><strong>Full 1-click Undo</strong> that never permanently deletes files — trashed items go to macOS Trash or Windows Recycle Bin with tracked recovery paths, moved files return home, empty created folders are cleaned up, and Desktop icons snap back to their original spots.</li>
 </ul>
 </section>
           </div>
