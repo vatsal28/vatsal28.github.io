@@ -6,8 +6,19 @@
   <link href="https://vatsalmishra.org/builds/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://vatsalmishra.org/builds/" rel="alternate" type="text/html"/>
   <id>https://vatsalmishra.org/builds/</id>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>Vatsal Mishra</name><uri>https://vatsalmishra.org/</uri></author>
+  <entry>
+    <title>I made a skill that lets your AI agent install OpenClaw for you</title>
+    <link href="https://vatsalmishra.org/builds/install-openclaw/"/>
+    <id>https://vatsalmishra.org/builds/install-openclaw/</id>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <summary>Paste one prompt into Claude Code, Codex or Antigravity. It installs OpenClaw, says what it&#x27;s doing in plain words, and explains every permission.</summary>
+    <category term="ai"/>
+    <category term="agents"/>
+    <category term="openclaw"/>
+  </entry>
   <entry>
     <title>I built a pixel-art desktop cleaner for Mac &amp; Windows (and put Harry Potter on a broom)</title>
     <link href="https://vatsalmishra.org/builds/sweepie/"/>
