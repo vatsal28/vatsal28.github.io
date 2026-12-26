@@ -116,14 +116,14 @@
 <pre class="prompt-text" id="prompt-1" tabindex="0"><code>Help me install OpenClaw on this computer.
 
 Download these four files with the terminal, read them in full, and follow SKILL.md:
-https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.1/openclaw/install-openclaw/SKILL.md
-https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.1/openclaw/install-openclaw/references/app.md
-https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.1/openclaw/install-openclaw/references/answers.md
-https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.1/openclaw/install-openclaw/references/troubleshooting.md
+https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.2/openclaw/install-openclaw/SKILL.md
+https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.2/openclaw/install-openclaw/references/app.md
+https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.2/openclaw/install-openclaw/references/answers.md
+https://raw.githubusercontent.com/vatsal28/skills/install-openclaw-v1.2/openclaw/install-openclaw/references/troubleshooting.md
 
 I'm not technical. Tell me in one simple line what you're doing at each step. Before you ask me for any permission, tell me why you need it. Answer my questions as we go. Never ask me to paste a password, API key or bot token into this chat.</code></pre>
 </div>
-<p>The skill is four text files with no scripts, so you can <a href="https://github.com/vatsal28/skills/tree/install-openclaw-v1.1/openclaw/install-openclaw">read all of it on GitHub</a> before you use it. OpenClaw itself comes from its official installer or app.</p>
+<p>The skill is four text files with no scripts, so you can <a href="https://github.com/vatsal28/skills/tree/install-openclaw-v1.2/openclaw/install-openclaw">read all of it on GitHub</a> before you use it. OpenClaw itself comes from its official installer or app.</p>
 </section>
 <section class="part" aria-labelledby="app-or-terminal">
 <h2 id="app-or-terminal">App or terminal?</h2>
@@ -132,7 +132,7 @@ I'm not technical. Tell me in one simple line what you're doing at each step. Be
 <li><strong>The desktop app</strong> is easier if you don&rsquo;t like terminals. On a Mac, OpenClaw stops when you quit the app unless you turn on &ldquo;Keep OpenClaw running when the app is closed&rdquo;.</li>
 <li><strong>The terminal version</strong> runs in the background from the start, so it suits a computer you leave on for Telegram. On Windows it can take 5 to 10 minutes to install.</li>
 </ul>
-<p>Your agent can download the right app, check that it really comes from OpenClaw, and open it for you. If you&rsquo;d rather do it yourself, these are the official downloads:</p>
+<p>Your agent can download the right app and check that it really comes from OpenClaw. On Windows, you then double-click it in your Downloads folder. If you&rsquo;d rather do it yourself, these are the official downloads:</p>
 <ul>
 <li><strong>Windows 10 or 11:</strong> <a href="https://github.com/openclaw/openclaw-windows-node/releases/latest/download/OpenClawCompanion-Setup-x64.exe">most PCs</a> or <a href="https://github.com/openclaw/openclaw-windows-node/releases/latest/download/OpenClawCompanion-Setup-arm64.exe">ARM PCs, like Snapdragon laptops</a></li>
 <li><strong>Mac with macOS 26.2 or newer:</strong> <a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.20/OpenClaw-2026.12.20-arm64.dmg">Apple Silicon</a> or <a href="https://github.com/openclaw/openclaw/releases/download/v2026.12.20/OpenClaw-2026.12.20-x86_64.dmg">Intel</a> (version 2026.12.20)</li>
@@ -154,7 +154,7 @@ I'm not technical. Tell me in one simple line what you're doing at each step. Be
 <ol>
 <li><strong>Paste the prompt.</strong> Your agent checks your computer without changing anything, then asks you a few quick questions, including whether you want the app or the terminal version.</li>
 <li><strong>Say yes to the install.</strong> It tells you why it needs permission first.</li>
-<li><strong>Connect your AI.</strong> You sign in inside the OpenClaw app, or in a separate window that your agent opens. You do this part yourself, so your login doesn&rsquo;t pass through the agent.</li>
+<li><strong>Connect your AI.</strong> You sign in inside the OpenClaw app or in a separate window. On Windows, your agent puts a file in your Downloads folder and you double-click it to open that window. You do this part yourself, so your login doesn&rsquo;t pass through the agent.</li>
 <li><strong>Say hi.</strong> Send OpenClaw a message in the app or on the page it opens in your browser, and check that it replies.</li>
 <li><strong>Connect Telegram if you want.</strong> You make a bot with @BotFather and paste its token into OpenClaw, not into the agent chat.</li>
 <li><strong>Let it run the safety check.</strong> Then it shows you how to open, update and turn off OpenClaw.</li>
@@ -175,13 +175,14 @@ I'm not technical. Tell me in one simple line what you're doing at each step. Be
 <p>These came up while testing, and the skill now handles them:</p>
 <ul>
 <li><strong>Letting the agent do the whole setup.</strong> OpenClaw&rsquo;s setup needs a real terminal window, so it won&rsquo;t run inside an agent. Opening a separate window fixed that, and it keeps your login private too.</li>
+<li><strong>Letting the agent open windows on Windows.</strong> I tried it in Antigravity and the installer never showed up. It was running, but on a hidden desktop that Antigravity uses for its commands. Now you open it yourself with a double-click, which works with any agent.</li>
 <li><strong>Computers that ask for an admin password.</strong> An agent can&rsquo;t type yours, and it shouldn&rsquo;t. OpenClaw has a second official installer that doesn&rsquo;t need one, so the skill uses that.</li>
 <li><strong>A wrong Telegram token.</strong> If one gets saved, changing or removing it can fail with a confusing error. The skill knows how to clear it.</li>
 </ul>
 </section>
 <section class="part" aria-labelledby="whats-been-tested">
 <h2 id="whats-been-tested">What&rsquo;s been tested</h2>
-<p>I ran it on clean Mac, Windows and Linux machines with a stand-in AI model. The terminal version was tested all the way: installing, replying, the safety check, turning it off and uninstalling. For the desktop apps, I tested downloading, checking the signature, installing and opening them. <strong>I haven&rsquo;t clicked through the rest of the app setup, signed in to a real AI account this way, or tested a live Telegram bot.</strong> Those parts follow the official docs. If something goes wrong, <a href="https://github.com/vatsal28/skills/issues">tell me on GitHub</a>, and leave out any keys or tokens.</p>
+<p>I ran it on clean Mac, Windows and Linux machines with a stand-in AI model. The terminal version was tested all the way: installing, replying, the safety check, turning it off and uninstalling. For the desktop apps, I tested downloading, checking the signature, installing and opening them. I also ran the Windows steps on a hidden desktop, the way Antigravity does, and checked that the windows really show up. <strong>I haven&rsquo;t clicked through the rest of the app setup, signed in to a real AI account this way, or tested a live Telegram bot.</strong> Those parts follow the official docs. If something goes wrong, <a href="https://github.com/vatsal28/skills/issues">tell me on GitHub</a>, and leave out any keys or tokens.</p>
 <p>This is my own project, not an official OpenClaw one. If you&rsquo;d rather do it by hand, follow the <a href="https://github.com/openclaw/openclaw/blob/main/docs/start/getting-started.md">official getting started guide</a>.</p>
 </section>
           </div>
