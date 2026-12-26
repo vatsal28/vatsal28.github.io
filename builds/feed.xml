@@ -14,7 +14,7 @@
     <id>https://vatsalmishra.org/builds/install-openclaw/</id>
     <published>2026-12-26T00:00:00Z</published>
     <updated>2026-12-26T00:00:00Z</updated>
-    <summary>Paste one prompt into Claude Code, Codex or Antigravity. It installs OpenClaw, says what it&#x27;s doing in plain words, and explains every permission.</summary>
+    <summary>Paste one prompt into Claude Code, Codex or Antigravity. It installs OpenClaw on Mac, Windows or Linux and explains every step and permission.</summary>
     <category term="ai"/>
     <category term="agents"/>
     <category term="openclaw"/>
