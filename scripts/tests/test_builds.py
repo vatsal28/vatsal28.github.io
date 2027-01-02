@@ -294,6 +294,26 @@ class TestRender(SiteCase):
         self.assertEqual(self.check()[0], [])
 
 
+    def test_video_player_needs_poster_title_and_youtube_link(self):
+        d = self.add_post()
+        text = (d / "post.md").read_text()
+        link = "video: https://www.youtube.com/watch?v=abcdefghijk\n"
+        def write(extra):
+            (d / "post.md").write_text(text.replace("status:", extra + "status:", 1))
+        write(link)
+        self.build()
+        self.assertIn("Watch the video</a>", (d / "index.html").read_text())
+        Image.new("RGB", (64, 36), "red").save(d / "img" / "video-poster.webp", "WEBP")
+        self.assertTrue(any("video_title" in x for x in self.check()[0]))
+        write(link + 'video_title: "My video"\n')
+        self.build()
+        page = (d / "index.html").read_text()
+        self.assertIn('data-video="abcdefghijk"', page)
+        self.assertNotIn("<iframe", page)
+        self.assertEqual(self.check()[0], [])
+        write(link.replace("www.youtube.com", "evil.example") + 'video_title: "My video"\n')
+        self.assertTrue(any("plain YouTube link" in x for x in self.check()[0]))
+
 class TestChecks(SiteCase):
     def failures_for(self, extra):
         self.add_post(extra=extra)

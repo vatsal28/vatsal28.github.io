@@ -191,6 +191,16 @@ main { display: block; flex: 1 0 auto; padding: 30px 0 40px; }
 /* ---------- article layout + table of contents ---------- */
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr); padding: 40px 56px 48px; border-top: 2px solid var(--ink); }
 .cover + .post-layout { border-top: 0; }
+
+/* video player: a link with a poster until pressed, then the YouTube iframe (builds.js) */
+.video-play { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.video-play img { width: 100%; height: 100%; object-fit: cover; }
+.video-btn { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--chrome); color: #fff; box-shadow: var(--shadow-soft); }
+.video-btn svg { fill: currentColor; margin-left: 4px; }
+@media (max-width: 600px) { .video-btn { width: 52px; height: 52px; } .video-btn svg { width: 24px; height: 24px; margin-left: 3px; } }
+.video-play:hover .video-btn { background: var(--chrome-hover); }
+.video-play:focus-visible { outline: 4px solid var(--focus); outline-offset: -4px; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; }
 .toc-side { display: none; }
 .toc-title { margin: 0 0 10px; font: 700 12px var(--mono); color: var(--faint); }
 .toc-list { list-style: none; margin: 0; padding: 0; font: 13.5px/1.4 var(--mono); }

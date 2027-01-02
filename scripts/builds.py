@@ -72,7 +72,9 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TAG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED_KEYS = {"title", "slug", "date", "summary", "tags", "status"}
-OPTIONAL_KEYS = {"updated", "cover", "cover_alt", "cover_caption", "drafted_by", "video"}
+OPTIONAL_KEYS = {"updated", "cover", "cover_alt", "cover_caption", "drafted_by", "video", "video_title"}
+YOUTUBE_RE = re.compile(r"https://(?:www\.youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})")
+VIDEO_POSTER = "img/video-poster.webp"
 WORDS_PER_MINUTE = 230
 TOC_MIN_H2 = 3
 
@@ -468,13 +470,20 @@ def load_post(post_dir: Path, root: Path, problems: Problems) -> Post | None:
         if not str(meta.get("cover_alt") or "").strip():
             problems.fail(f"{where}: `cover_alt` is required when `cover` is set")
             ok = False
-    for k in ("cover_alt", "cover_caption", "drafted_by"):
+    for k in ("cover_alt", "cover_caption", "drafted_by", "video_title"):
         if k in meta and not isinstance(meta[k], str):
             problems.fail(f"{where}: `{k}` must be a string")
             ok = False
     if "video" in meta and not (isinstance(meta["video"], str) and meta["video"].startswith("https://")):
         problems.fail(f"{where}: `video` must be an https:// link")
         ok = False
+    elif "video" in meta and (post_dir / VIDEO_POSTER).is_file():
+        if not YOUTUBE_RE.fullmatch(meta["video"]):
+            problems.fail(f"{where}: a video player needs a plain YouTube link, like https://www.youtube.com/watch?v=ID")
+            ok = False
+        if not str(meta.get("video_title") or "").strip():
+            problems.fail(f"{where}: `video_title` is required when {VIDEO_POSTER} exists")
+            ok = False
     if status == "published" and re.search(r"\bTODO\b", read_text(post_dir / "post.md")):
         problems.fail(f"{where}: published post still contains TODO placeholders")
         ok = False
@@ -610,7 +619,8 @@ def render_post(root: Path, post: Post, newer: Post | None, older: Post | None, 
     if post.updated and post.updated != post.date:
         meta_bits.append(f'<span>Updated <time datetime="{post.updated.isoformat()}">{human_date(post.updated)}</time></span>')
     meta_bits.append(f"<span>{post.minutes} min read</span>")
-    if meta.get("video"):
+    has_player = bool(meta.get("video")) and (post.dir / VIDEO_POSTER).is_file()
+    if meta.get("video") and not has_player:
         meta_bits.append(f'<a href="{esc(meta["video"])}" rel="noopener">Watch the video</a>')
 
     jump = ""
@@ -620,7 +630,18 @@ def render_post(root: Path, post: Post, newer: Post | None, older: Post | None, 
                 f'<img src="/assets/icons/w/cloidberg-agent.webp" alt="" width="22" height="22">{label}</a>')
 
     cover = ""
-    if meta.get("cover"):
+    if has_player:
+        # A plain link until pressed: builds.js swaps in the YouTube player, so nothing loads from YouTube before that.
+        # It takes the cover's place on the page; the cover still serves the listing and social card.
+        with Image.open(post.dir / VIDEO_POSTER) as im:
+            w, h = im.width, im.height
+        url, vid, name = esc(meta["video"]), YOUTUBE_RE.fullmatch(meta["video"]).group(1), esc(meta["video_title"])
+        cover = (f'<figure class="cover video"><a class="video-play" href="{url}" rel="noopener" data-video="{vid}" '
+                 f'data-title="{name}" aria-label="Play video: {name}">'
+                 f'<img src="/builds/{post.slug}/{VIDEO_POSTER}" alt="" width="{w}" height="{h}" fetchpriority="high" decoding="async">'
+                 f'<span class="video-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z"/></svg></span></a>'
+                 f'<figcaption>{name}. <a href="{url}" rel="noopener">Watch on YouTube</a></figcaption></figure>')
+    elif meta.get("cover"):
         with Image.open(post.dir / meta["cover"]) as im:
             w, h = im.width, im.height
         cap = f"<figcaption>{esc(meta['cover_caption'])}</figcaption>" if meta.get("cover_caption") else ""
