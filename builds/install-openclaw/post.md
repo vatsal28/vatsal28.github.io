@@ -2,11 +2,14 @@
 title: "I made a skill that lets your AI agent install OpenClaw for you"
 slug: install-openclaw
 date: 2026-12-26
+updated: 2027-01-02
 summary: "Paste one prompt into Claude Code, Codex or Antigravity. It installs OpenClaw on Mac, Windows or Linux and explains every step and permission."
 tags: [ai, agents, openclaw]
 status: published
 cover: img/cover.webp
 cover_alt: "Illustration: a pinned note labelled SKILL.md leads along a mint-green stream to a chat window, where an agent says it is on step 2 of 6 and explains why it needs permission, and on to a laptop with a tick on its screen."
+video: https://www.youtube.com/watch?v=mogpDVelPBM
+video_title: "OpenClaw in 6 Minutes: Set Up Your Own AI Agent"
 cover_caption: "You paste one prompt. It does the terminal part and tells you why it needs each permission."
 ---
 

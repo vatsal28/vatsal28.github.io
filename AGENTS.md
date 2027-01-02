@@ -36,7 +36,9 @@ Use `.venv/bin/python` in place of `python3` if the packages are only in the ven
 
 ## Post format
 
-Front matter keys: `title`, `slug` (= folder name), `date`, `summary` (50-160 chars), `tags` (1-5, kebab-case), `status` (`draft`|`published`), optional `updated`, `cover`, `cover_alt`, `cover_caption`, `drafted_by`, `video`.
+Front matter keys: `title`, `slug` (= folder name), `date`, `summary` (50-160 chars), `tags` (1-5, kebab-case), `status` (`draft`|`published`), optional `updated`, `cover`, `cover_alt`, `cover_caption`, `drafted_by`, `video`, `video_title`.
+
+To show a YouTube video at the top of a post: set `video` (plain `https://www.youtube.com/watch?v=ID` link) and `video_title`, and save the thumbnail as `img/video-poster.webp` with the `images` command. It replaces the cover on the page and loads nothing from YouTube until someone presses play.
 
 Every post should leave the reader with something to use. These H2 headings get special styling when present, in this order:
 
@@ -61,7 +63,7 @@ Write prompts that work pasted into Claude, ChatGPT, Codex or any coding agent: 
 Code inside a numbered or bulleted list: indent it 8 spaces under the item. Fenced blocks inside lists are not supported, and `check` flags them.
 
 Images: `![Alt text that describes the image](img/name.webp "Optional caption")`. Alt text is required.
-Raw HTML is limited to `<figure>`, `<figcaption>`, `<video>`, `<kbd>`, `<details>`, `<summary>`. No scripts, iframes or embeds: link to YouTube/Instagram instead.
+Raw HTML is limited to `<figure>`, `<figcaption>`, `<video>`, `<kbd>`, `<details>`, `<summary>`. No scripts, iframes or embeds in the post body: link to YouTube/Instagram, or use `video` above.
 
 ## Generated visuals when no media is supplied
 

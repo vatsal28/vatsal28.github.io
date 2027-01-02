@@ -129,4 +129,18 @@
     tick();
     window.setInterval(tick, 30000);
   }
+  // Video: swap the poster link for the YouTube player. Without JS, or on ctrl/middle click, it opens YouTube.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.video-play');
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.dataset.video) + '?autoplay=1&rel=0';
+    frame.title = link.dataset.title;
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    link.replaceWith(frame);
+    frame.focus();
+  });
 })();

@@ -6,7 +6,7 @@
   <link href="https://vatsalmishra.org/builds/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://vatsalmishra.org/builds/" rel="alternate" type="text/html"/>
   <id>https://vatsalmishra.org/builds/</id>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Vatsal Mishra</name><uri>https://vatsalmishra.org/</uri></author>
   <entry>
     <title>I built an app that runs our home. Now your AI agent can set one up for yours</title>
@@ -25,7 +25,7 @@
     <link href="https://vatsalmishra.org/builds/install-openclaw/"/>
     <id>https://vatsalmishra.org/builds/install-openclaw/</id>
     <published>2026-12-26T00:00:00Z</published>
-    <updated>2026-12-26T00:00:00Z</updated>
+    <updated>2027-01-02T00:00:00Z</updated>
     <summary>Paste one prompt into Claude Code, Codex or Antigravity. It installs OpenClaw on Mac, Windows or Linux and explains every step and permission.</summary>
     <category term="ai"/>
     <category term="agents"/>
